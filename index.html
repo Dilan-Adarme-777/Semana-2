@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Talleres y Workshops | E‑Learning</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Gestor de Talleres y Workshops</h1>
+      <p class="subtitle">Administración de sesiones de aprendizaje en E‑Learning</p>
+      <div class="filters" style="margin-top:12px">
+        <div class="filter-group">
+          <label for="role-select">Rol:</label>
+          <select id="role-select">
+            <option value="admin" selected>Administrador</option>
+            <option value="estudiante">Estudiante</option>
+          </select>
+        </div>
+      </div>
+      <div class="stats-summary" id="stats-summary">
+        <span class="stat">Total: <strong id="stat-total">0</strong></span>
+        <span class="stat">Activas: <strong id="stat-active">0</strong></span>
+        <span class="stat">Inactivas: <strong id="stat-inactive">0</strong></span>
+      </div>
+    </header>
+
+    <section class="form-section">
+      <h2 id="form-title">Nuevo Taller/Workshop</h2>
+      <form id="item-form" class="item-form">
+        <input type="hidden" id="item-id">
+        <div class="form-group">
+          <label for="item-name">Nombre del taller/workshop *</label>
+          <input type="text" id="item-name" placeholder="Ej: Taller de JavaScript, UX Workshop" required>
+        </div>
+        <div class="form-group">
+          <label for="item-description">Descripción</label>
+          <textarea id="item-description" rows="3" placeholder="Instrucciones, objetivos y entregables de la actividad/taller/workshop"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="item-type">Tipo</label>
+            <select id="item-type">
+              <option value="actividad">Actividad</option>
+              <option value="taller" selected>Taller</option>
+              <option value="workshop">Workshop</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="item-priority">Nivel de relevancia</label>
+            <select id="item-priority">
+              <option value="low">Baja</option>
+              <option value="medium" selected>Media</option>
+              <option value="high">Alta</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">Crear</button>
+          <button type="button" class="btn btn-secondary" id="cancel-btn" style="display:none">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="filters-section">
+      <div class="filters">
+        <div class="filter-group">
+          <label for="filter-status">Estado:</label>
+          <select id="filter-status">
+            <option value="all">Todas</option>
+            <option value="active">Activas</option>
+            <option value="inactive">Inactivas</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-type">Tipo:</label>
+          <select id="filter-type">
+            <option value="all">Todos</option>
+            <option value="actividad">Actividad</option>
+            <option value="taller">Taller</option>
+            <option value="workshop">Workshop</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-progress">Progreso:</label>
+          <select id="filter-progress">
+            <option value="all">Todos</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="en-curso">En curso</option>
+            <option value="completado">Completado</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-priority">Relevancia:</label>
+          <select id="filter-priority">
+            <option value="all">Todas</option>
+            <option value="high">Alta</option>
+            <option value="medium">Media</option>
+            <option value="low">Baja</option>
+          </select>
+        </div>
+        <div class="filter-group search-group">
+          <label for="search-input">Buscar:</label>
+          <input type="text" id="search-input" placeholder="Buscar taller o workshop...">
+        </div>
+      </div>
+    </section>
+
+    <section class="items-section">
+      <div class="items-header">
+        <h2>Talleres y Workshops</h2>
+        <button class="btn btn-outline" id="clear-inactive">Eliminar Inactivas</button>
+      </div>
+      <div id="item-list" class="item-list"></div>
+      <div id="empty-state" class="empty-state">
+        <p>No hay talleres/workshops registrados</p>
+        <p class="empty-state-hint">Agrega tu primera sesión usando el formulario</p>
+      </div>
+    </section>
+
+    <section class="detailed-stats">
+      <h3>Estadísticas de Talleres y Workshops</h3>
+      <div id="stats-details" class="stats-grid"></div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
